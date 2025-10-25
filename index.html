@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صدقة جارية لإسلام</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Tajawal',sans-serif;}
+body{
+  background:#0f172a;
+  color:#fff;
+  text-align:center;
+  overflow-x:hidden;
+}
+.background{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:radial-gradient(circle at 20% 20%,#1e293b,#0f172a 60%);
+  overflow:hidden;
+}
+.line{
+  position:absolute;
+  top:-150%;
+  width:2px;
+  height:400%;
+  background:linear-gradient(180deg,transparent,rgba(14,206,240,0.9),transparent);
+  opacity:0.2;
+  filter:blur(1px);
+  animation:move 6s linear infinite;
+}
+@keyframes move{
+  0%{transform:translateY(-100%);}
+  50%{transform:translateY(0%);}
+  100%{transform:translateY(100%);}
+}
+.container{
+  max-width:600px;
+  margin:7rem auto;
+  background:rgba(30,41,59,0.6);
+  border-radius:12px;
+  padding:2rem;
+  box-shadow:0 0 20px rgba(14,206,240,0.2);
+}
+h1{
+  color:#0ecef0;
+  margin-bottom:1rem;
+  font-size:2rem;
+}
+#quote{
+  font-size:1.2rem;
+  line-height:2rem;
+  color:#fff;
+  margin:1rem 0;
+  transition:opacity 1s;
+}
+button{
+  background:#0ecef0;
+  color:white;
+  border:none;
+  padding:0.8rem 1.5rem;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:1rem;
+  margin:0.3rem;
+  transition:0.3s;
+}
+button:hover{
+  background:#ffa500;
+  transform:scale(1.05);
+}
+.counter{
+  margin:1rem 0;
+  font-size:1.3rem;
+}
+footer{
+  margin-top:2rem;
+  font-size:1rem;
+  color:#ccc;
+}
+</style>
+</head>
+<body>
+<div class="background">
+  <div class="line" style="left:10%;animation-delay:0s;"></div>
+  <div class="line" style="left:30%;animation-delay:2s;"></div>
+  <div class="line" style="left:50%;animation-delay:4s;"></div>
+  <div class="line" style="left:70%;animation-delay:1s;"></div>
+  <div class="line" style="left:90%;animation-delay:3s;"></div>
+</div>
+
+<div class="container">
+  <h1>🌙 صدقة جارية</h1>
+  <div id="quote">قال الله تعالى: <br> "وما تقدموا لأنفسكم من خير تجدوه عند الله"</div>
+
+  <div class="counter">
+    <p>الذكر:</p>
+    <button onclick="count('سبحان الله')">سبحان الله</button>
+    <button onclick="count('الحمد لله')">الحمد لله</button>
+    <button onclick="count('الله أكبر')">الله أكبر</button>
+    <p id="countDisplay">المجموع: 0</p>
+  </div>
+
+  <footer>🤍 صدقة جارية لإسلام 🤍</footer>
+</div>
+
+<script>
+const quotes = [
+  "قال الله تعالى: «وما تقدموا لأنفسكم من خير تجدوه عند الله»",
+  "قال رسول الله ﷺ: «من دلّ على خير فله مثل أجر فاعله»",
+  "قال الله تعالى: «إن الحسنات يذهبن السيئات»",
+  "قال رسول الله ﷺ: «اتقوا النار ولو بشق تمرة»",
+  "قال الله تعالى: «فاذكروني أذكركم واشكروا لي ولا تكفرون»",
+  "قال رسول الله ﷺ: «أفضل الذكر لا إله إلا الله»"
+];
+let idx = 0;
+setInterval(()=>{
+  const q = document.getElementById("quote");
+  q.style.opacity=0;
+  setTimeout(()=>{
+    idx=(idx+1)%quotes.length;
+    q.innerHTML=quotes[idx];
+    q.style.opacity=1;
+  },1000);
+},6000);
+
+let total = 0;
+function count(zikr){
+  total++;
+  document.getElementById("countDisplay").innerText = "المجموع: " + total;
+}
+</script>
+</body>
+</html>
